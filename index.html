@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <meta name="description" content="生成有趣的识字小报，让孩子在快乐中学习汉字">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1 class="main-title">
+                <span class="emoji">📚</span>
+                儿童识字小报生成器
+                <span class="emoji">🎨</span>
+            </h1>
+            <p class="subtitle">为孩子生成有趣的识字学习材料</p>
+        </header>
+
+        <!-- 主要内容区 - 左右布局 -->
+        <main class="main-content">
+            <!-- 左侧配置区 -->
+            <section class="config-section">
+                <!-- API Key 设置 -->
+                <div class="config-group">
+                    <h3>🔑 API Key 设置</h3>
+                    <div id="apiKeyConfig" class="api-key-config">
+                        <div class="api-key-display" id="apiKeyDisplay">
+                            <span id="apiKeyStatusText">未设置API Key</span>
+                            <button id="changeApiKey" class="btn btn-small">设置</button>
+                        </div>
+                        <div class="api-key-input hidden" id="apiKeyInputArea">
+                            <input type="password" id="apiKeyInput" placeholder="请输入您的API Key">
+                            <button id="toggleApiKey" class="btn-icon">👁️</button>
+                            <button id="saveApiKey" class="btn btn-primary">保存</button>
+                        </div>
+                    </div>
+                    <p class="hint">获取API Key请访问：<a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a></p>
+                </div>
+
+            
+                <!-- 主题/场景选择 -->
+                <div class="config-group">
+                    <h3>🎨 主题/场景</h3>
+                    <input type="text" id="theme" name="theme" placeholder="选择或输入主题场景" class="input-field" required>
+                    <div class="suggestions">
+                        <span class="suggestion-label">快速选择：</span>
+                        <div class="suggestion-buttons">
+                            <button type="button" class="suggestion-btn" data-theme="超市" data-title="快乐购物">🛒 超市</button>
+                            <button type="button" class="suggestion-btn" data-theme="医院" data-title="健康小卫士">🏥 医院</button>
+                            <button type="button" class="suggestion-btn" data-theme="公园" data-title="美丽公园">🌳 公园</button>
+                            <button type="button" class="suggestion-btn" data-theme="学校" data-title="快乐校园">🏫 学校</button>
+                            <button type="button" class="suggestion-btn" data-theme="动物园" data-title="动物朋友">🦁 动物园</button>
+                            <button type="button" class="suggestion-btn" data-theme="家庭" data-title="温馨家庭">🏠 家庭</button>
+                            <button type="button" class="suggestion-btn" data-theme="餐厅" data-title="美食天地">🍽️ 餐厅</button>
+                            <button type="button" class="suggestion-btn" data-theme="交通" data-title="交通安全">🚗 交通</button>
+                            <button type="button" class="suggestion-btn" data-theme="市场" data-title="新鲜市场">🥬 市场</button>
+                            <button type="button" class="suggestion-btn" data-theme="节日" data-title="快乐节日">🎉 节日</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 标题设置 -->
+                <div class="config-group">
+                    <h3>📝 小报标题</h3>
+                    <input type="text" id="title" name="title" placeholder="自动生成或手动输入标题（最多10字）" class="input-field" maxlength="10" required>
+                    <p class="hint" id="titleHint" style="display: none;">标题会根据主题自动生成，您可以修改</p>
+                </div>
+
+                <!-- 识字设置 -->
+                <div class="config-group">
+                    <h3>🔤 识字设置</h3>
+                    <div class="language-options">
+                        <label class="language-option">
+                            <input type="radio" name="language" value="pinyin" checked>
+                            <span class="option-label">拼音</span>
+                            <span class="option-desc">显示汉字拼音标注</span>
+                        </label>
+                        <label class="language-option">
+                            <input type="radio" name="language" value="english">
+                            <span class="option-label">英语</span>
+                            <span class="option-desc">显示英文翻译</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 角色设置 -->
+                <div class="config-group">
+                    <h3>🎭 角色设置</h3>
+                    <div class="character-options">
+                        <label class="character-option">
+                            <input type="radio" name="character" value="default" checked>
+                            <span class="option-label">默认</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="sanrio">
+                            <span class="option-label">三丽鸥</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="pokemon">
+                            <span class="option-label">宝可梦</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="chibimaruko">
+                            <span class="option-label">樱桃小丸子</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="zootopia">
+                            <span class="option-label">疯狂动物城</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="doraemon">
+                            <span class="option-label">哆啦A梦</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="ultraman">
+                            <span class="option-label">奥特曼</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="pawpatrol">
+                            <span class="option-label">汪汪队</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="peppa">
+                            <span class="option-label">小猪佩奇</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="tomandjerry">
+                            <span class="option-label">猫和老鼠</span>
+                        </label>
+                        <label class="character-option">
+                            <input type="radio" name="character" value="mengke">
+                            <span class="option-label">奇妙萌可</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 生成按钮 -->
+                <button type="button" id="generateBtn" class="btn btn-primary btn-large btn-generate">
+                    <span class="btn-text">🚀 生成识字小报</span>
+                    <span class="loading-spinner hidden"></span>
+                </button>
+
+                <!-- 下载按钮（默认隐藏） -->
+                <button id="downloadBtn" class="btn btn-primary btn-large hidden" style="margin-top: 15px;">
+                    <span class="btn-icon">⬇️</span>
+                    下载图片
+                </button>
+
+                <!-- 历史记录按钮 -->
+                <button id="historyBtn" class="btn btn-secondary btn-large">
+                    <span class="btn-icon">📋</span>
+                    生成记录
+                </button>
+
+                </section>
+
+            <!-- 右侧生成区 -->
+            <section class="result-section">
+                <div class="result-container">
+                    <!-- 初始状态 -->
+                    <div id="initialState" class="result-placeholder">
+                        <div class="placeholder-icon">🎨</div>
+                        <h3>准备生成识字小报</h3>
+                        <p>请在左侧配置参数后点击生成按钮</p>
+                    </div>
+
+                    <!-- 进度显示 -->
+                    <div id="progressSection" class="progress-section hidden">
+                        <h4>生成进度</h4>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <p id="progressText" class="progress-text">准备中...</p>
+                    </div>
+
+                    <!-- 生成结果 -->
+                    <div id="resultContent" class="result-content hidden">
+                        <!-- 图片展示 -->
+                        <div class="image-wrapper">
+                            <div class="image-container">
+                                <img id="resultImage" src="" alt="生成的识字小报">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 历史记录模态框 -->
+        <div id="historyModal" class="modal hidden">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2>📋 生成记录</h2>
+                    <button id="closeHistory" class="btn-close">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div id="historyContainer" class="history-container">
+                        <table id="historyTable" class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>主题</th>
+                                    <th>标题</th>
+                                    <th>小报</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyList">
+                                <!-- 历史记录项将动态插入这里 -->
+                            </tbody>
+                        </table>
+                        <div id="historyPagination" class="history-pagination hidden">
+                            <button id="prevPage" class="btn btn-small">上一页</button>
+                            <span id="pageInfo"></span>
+                            <button id="nextPage" class="btn btn-small">下一页</button>
+                        </div>
+                    </div>
+                    <div id="emptyHistory" class="empty-history">
+                        <div class="empty-icon">📝</div>
+                        <p>暂无生成记录</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>@2025 使用 AI 模型生成识字小报 | 寓教于乐</p>
+        </footer>
+    </div>
+
+    <!-- 加载必要的配置文件 -->
+    <script src="config/api-config.js"></script>
+    <script src="js/wordBank.js"></script>
+    <script src="js/promptGenerator.js"></script>
+    <script src="js/apiManager.js"></script>
+
+    <!-- 主应用逻辑 -->
+    <script>
+        // 主应用类
+        class App {
+            constructor() {
+                this.currentTask = null;
+                this.isGenerating = false;
+                this.currentTheme = '';
+                this.currentTitle = '';
+                this.currentLanguage = 'pinyin';
+                this.currentCharacter = 'default';
+                this.hasGenerated = false;
+                this.currentPage = 1;
+                this.itemsPerPage = 10;
+                this.init();
+            }
+
+            // 显示错误信息
+            showError(message) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: #ff4444;
+                    color: white;
+                    padding: 15px 30px;
+                    border-radius: 5px;
+                    z-index: 9999;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                `;
+                errorDiv.textContent = message;
+                document.body.appendChild(errorDiv);
+
+                // 5秒后自动消失
+                setTimeout(() => {
+                    if (errorDiv.parentNode) {
+                        errorDiv.parentNode.removeChild(errorDiv);
+                    }
+                }, 5000);
+            }
+
+            // 初始化应用
+            init() {
+                console.log('初始化应用...');
+
+                // 绑定事件
+                this.bindEvents();
+
+                // 检查API Key
+                this.checkApiKey();
+
+                // 恢复上次的输入
+                this.restoreLastInput();
+
+                // 加载历史记录数量
+                this.updateHistoryButton();
+            }
+
+            // 检查API Key
+            checkApiKey() {
+                console.log('检查API Key...');
+
+                // 检查apiManager是否存在
+                if (typeof window.apiManager === 'undefined') {
+                    console.error('apiManager未定义');
+                    this.showApiKeyInput();
+                    return;
+                }
+
+                console.log('检查API Key:', window.apiManager.hasApiKey() ? '已设置' : '未设置');
+
+                if (!window.apiManager.hasApiKey()) {
+                    // 显示API Key输入框
+                    this.showApiKeyInput();
+                } else {
+                    // 显示已设置状态
+                    this.showApiKeySet();
+                }
+            }
+
+            // 显示API Key输入框
+            showApiKeyInput() {
+                const display = document.getElementById('apiKeyDisplay');
+                const inputArea = document.getElementById('apiKeyInputArea');
+                const statusText = document.getElementById('apiKeyStatusText');
+
+                if (display) display.classList.add('hidden');
+                if (inputArea) inputArea.classList.remove('hidden');
+                if (statusText) statusText.textContent = '未设置API Key';
+            }
+
+            // 显示API Key已设置状态
+            showApiKeySet() {
+                const display = document.getElementById('apiKeyDisplay');
+                const inputArea = document.getElementById('apiKeyInputArea');
+                const statusText = document.getElementById('apiKeyStatusText');
+
+                if (display) display.classList.remove('hidden');
+                if (inputArea) inputArea.classList.add('hidden');
+                if (statusText) statusText.textContent = 'API Key已设置';
+            }
+
+            // 绑定事件监听器
+            bindEvents() {
+                console.log('绑定事件...');
+
+                // API Key相关事件
+                const saveBtn = document.getElementById('saveApiKey');
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', () => this.handleSaveApiKey());
+                }
+
+                const changeBtn = document.getElementById('changeApiKey');
+                if (changeBtn) {
+                    changeBtn.addEventListener('click', () => this.handleChangeApiKey());
+                }
+
+                const toggleBtn = document.getElementById('toggleApiKey');
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', () => this.toggleApiKeyVisibility());
+                }
+
+                // 生成按钮
+                const generateBtn = document.getElementById('generateBtn');
+                if (generateBtn) {
+                    generateBtn.addEventListener('click', () => this.handleGenerate());
+                }
+
+                // 场景建议按钮事件
+                document.querySelectorAll('.suggestion-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => this.handleSuggestionClick(e));
+                });
+
+                // 下载按钮事件
+                const downloadBtn = document.getElementById('downloadBtn');
+                if (downloadBtn) {
+                    downloadBtn.addEventListener('click', () => this.handleDownload());
+                }
+
+                // 历史记录按钮事件
+                const historyBtn = document.getElementById('historyBtn');
+                if (historyBtn) {
+                    historyBtn.addEventListener('click', () => this.showHistory());
+                }
+
+                // 语言选择事件
+                const languageRadios = document.querySelectorAll('input[name="language"]');
+                languageRadios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const oldLanguage = this.currentLanguage;
+                        this.currentLanguage = e.target.value;
+
+                        // 如果语言发生变化且已有生成结果，重置按钮
+                        if (oldLanguage !== this.currentLanguage && this.hasGenerated) {
+                            this.hasGenerated = false;
+                            this.updateGenerateButton(false, false);
+                        }
+                    });
+                });
+
+                // 角色选择事件
+                const characterRadios = document.querySelectorAll('input[name="character"]');
+                characterRadios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const oldCharacter = this.currentCharacter;
+                        this.currentCharacter = e.target.value;
+
+                        // 如果角色发生变化且已有生成结果，重置按钮
+                        if (oldCharacter !== this.currentCharacter && this.hasGenerated) {
+                            this.hasGenerated = false;
+                            this.updateGenerateButton(false, false);
+                        }
+                    });
+                });
+
+                // 关闭历史记录
+                const closeHistory = document.getElementById('closeHistory');
+                if (closeHistory) {
+                    closeHistory.addEventListener('click', () => this.hideHistory());
+                }
+
+                // 点击模态框外部关闭
+                const historyModal = document.getElementById('historyModal');
+                if (historyModal) {
+                    historyModal.addEventListener('click', (e) => {
+                        if (e.target === historyModal) {
+                            this.hideHistory();
+                        }
+                    });
+                }
+
+                // 输入框事件（保存到localStorage）
+                const themeInput = document.getElementById('theme');
+                if (themeInput) {
+                    themeInput.addEventListener('input', (e) => {
+                        const value = e.target.value;
+                        const oldTheme = this.currentTheme;
+                        this.currentTheme = value;
+                        localStorage.setItem('nanobanan_last_theme', value);
+
+                        // 如果主题发生变化且已有生成结果，重置按钮
+                        if (oldTheme && oldTheme !== value && this.hasGenerated) {
+                            this.hasGenerated = false;
+                            this.updateGenerateButton(false, false);
+                        }
+
+                        // 如果主题为空，清空标题
+                        if (!value.trim()) {
+                            const titleInput = document.getElementById('title');
+                            titleInput.value = '';
+                            this.currentTitle = '';
+                            localStorage.setItem('nanobanan_last_title', '');
+                            // 隐藏提示语
+                            document.getElementById('titleHint').style.display = 'none';
+                        } else {
+                            // 显示提示语并自动生成标题
+                            document.getElementById('titleHint').style.display = 'block';
+                            this.autoGenerateTitle(value);
+                        }
+                    });
+                }
+
+                const titleInput = document.getElementById('title');
+                if (titleInput) {
+                    titleInput.addEventListener('input', (e) => {
+                        const value = e.target.value;
+                        this.currentTitle = value;
+                        localStorage.setItem('nanobanan_last_title', value);
+
+                        // 根据是否有内容显示/隐藏提示语
+                        const hint = document.getElementById('titleHint');
+                        const themeValue = document.getElementById('theme').value.trim();
+                        if (value.trim() || themeValue) {
+                            hint.style.display = 'block';
+                        } else {
+                            hint.style.display = 'none';
+                        }
+                    });
+                }
+
+                console.log('事件绑定完成');
+            }
+
+            // 获取角色描述
+            getCharacterDescription(character) {
+                const characterDescriptions = {
+                    'default': '',
+                    'sanrio': '三丽鸥角色风格，使用Hello Kitty、大耳狗、美乐蒂等可爱角色',
+                    'pokemon': '宝可梦风格，使用皮卡丘、杰尼龟、小火龙等宝可梦角色',
+                    'chibimaruko': '樱桃小丸子风格，使用小丸子、小玉、花轮等角色',
+                    'zootopia': '疯狂动物城风格，使用朱迪警官、尼克、闪电等角色',
+                    'doraemon': '哆啦A梦风格，使用哆啦A梦、大雄、静香等角色',
+                    'ultraman': '奥特曼风格，使用迪迦奥特曼、赛罗奥特曼、怪兽等角色',
+                    'pawpatrol': '汪汪队立大功风格，使用阿奇、毛毛、天天等狗狗角色',
+                    'peppa': '小猪佩奇风格，使用佩奇、乔治、猪妈妈等角色',
+                    'tomandjerry': '猫和老鼠风格，使用汤姆猫、杰瑞鼠等经典卡通角色',
+                    'mengke': '奇妙萌可（Teenieping）风格，必须包含乐美公主和萌可角色！乐美公主是主要角色，穿着粉色公主裙；必须包含至少3-5个可爱的萌可在场景中活动；整体画面以粉色和梦幻色彩为主'
+                };
+                return characterDescriptions[character] || characterDescriptions['default'];
+            }
+
+            // 生成英语单词的国际音标IPA
+            generateIPA(word) {
+                // 简单的英文单词到IPA映射表（实际项目中应使用完整的音标库）
+                const ipaMap = {
+                    'apple': '/ˈæpl/',
+                    'banana': '/bəˈnænə/',
+                    'orange': '/ˈɔːrɪndʒ/',
+                    'grape': '/ɡreɪp/',
+                    'water': '/ˈwɔːtər/',
+                    'milk': '/mɪlk/',
+                    'bread': '/bred/',
+                    'egg': '/eɡ/',
+                    'fish': '/fɪʃ/',
+                    'meat': '/miːt/',
+                    'rice': '/raɪs/',
+                    'soup': '/suːp/',
+                    'cake': '/keɪk/',
+                    'candy': '/ˈkændi/',
+                    'book': '/bʊk/',
+                    'pen': '/pen/',
+                    'desk': '/desk/',
+                    'chair': '/tʃeər/',
+                    'door': '/dɔːr/',
+                    'window': '/ˈwɪndoʊ/',
+                    'car': '/kɑːr/',
+                    'bus': '/bʌs/',
+                    'train': '/treɪn/',
+                    'plane': '/pleɪn/',
+                    'bike': '/baɪk/',
+                    'tree': '/triː/',
+                    'flower': '/ˈflaʊər/',
+                    'grass': '/ɡræs/',
+                    'sun': '/sʌn/',
+                    'moon': '/muːn/',
+                    'star': '/stɑːr/',
+                    'cloud': '/klaʊd/',
+                    'rain': '/reɪn/',
+                    'snow': '/snoʊ/',
+                    'happy': '/ˈhæpi/',
+                    'sad': '/sæd/',
+                    'good': '/ɡʊd/',
+                    'bad': '/bæd/',
+                    'big': '/bɪɡ/',
+                    'small': '/smɔːl/',
+                    'long': '/lɔːŋ/',
+                    'short': '/ʃɔːrt/',
+                    'high': '/haɪ/',
+                    'low': '/loʊ/',
+                    'hot': '/hɒt/',
+                    'cold': '/koʊld/',
+                    'new': '/nuː/',
+                    'old': '/oʊld/',
+                    'young': '/jʌŋ/',
+                    'old': '/oʊld/',
+                    'fast': '/fæst/',
+                    'slow': '/sloʊ/',
+                    'red': '/red/',
+                    'blue': '/bluː/',
+                    'green': '/ɡriːn/',
+                    'yellow': '/ˈjeloʊ/',
+                    'black': '/blæk/',
+                    'white': '/waɪt/',
+                    'friend': '/frend/',
+                    'family': '/ˈfæməli/',
+                    'mother': '/ˈmʌðər/',
+                    'father': '/ˈfɑːðər/',
+                    'brother': '/ˈbrʌðər/',
+                    'sister': '/ˈsɪstər/',
+                    'home': '/hoʊm/',
+                    'house': '/haʊs/',
+                    'school': '/skuːl/',
+                    'hospital': '/ˈhɒspɪtəl/',
+                    'market': '/ˈmɑːrkɪt/',
+                    'store': '/stɔːr/',
+                    'shop': '/ʃɒp/',
+                    'park': '/pɑːrk/',
+                    'zoo': '/zuː/',
+                    'play': '/pleɪ/',
+                    'game': '/ɡeɪm/',
+                    'toy': '/tɔɪ/',
+                    'food': '/fuːd/',
+                    'eat': '/iːt/',
+                    'drink': '/drɪŋk/',
+                    'sleep': '/sliːp/',
+                    'work': '/wɜːrk/',
+                    'love': '/lʌv/',
+                    'dog': '/dɔːɡ/',
+                    'cat': '/kæt/',
+                    'bird': '/bɜːd/',
+                    'teacher': '/ˈtiːtʃər/',
+                    'student': '/ˈstuːdənt/',
+                    'doctor': '/ˈdɒktər/',
+                    'nurse': '/nɜːrs/',
+                    'police': '/pəˈliːs/',
+                    'fire': '/faɪər/',
+                    'hospital': '/ˈhɒspɪtəl/',
+                    'safe': '/seɪf/',
+                    'danger': '/ˈdeɪndʒər/',
+                    'please': '/pliːz/',
+                    'thank': '/θæŋk/',
+                    'hello': '/həˈloʊ/',
+                    'goodbye': '/ɡʊdˈbaɪ/',
+                    'morning': '/ˈmɔːrnɪŋ/',
+                    'evening': '/ˈiːvnɪŋ/',
+                    'night': '/naɪt/',
+                    'day': '/deɪ/',
+                    'time': '/taɪm/',
+                    'year': '/jɪər/',
+                    'month': '/mʌnθ/',
+                    'week': '/wiːk/',
+                    'today': '/təˈdeɪ/',
+                    'tomorrow': '/təˈmɑːroʊ/',
+                    'yesterday': '/ˈjɛstərdeɪ/'
+                };
+
+                return ipaMap[word.toLowerCase()] || `/${word}/`;
+            }
+
+            // 生成标题的拼音
+            generateTitlePinyin(title) {
+                // 去掉《》符号
+                const cleanTitle = title.replace(/[《》]/g, '');
+
+                // 拼音映射表
+                const pinyinMap = {
+                    '快': 'kuài',
+                    '乐': 'lè',
+                    '购': 'gòu',
+                    '物': 'wù',
+                    '健': 'jiàn',
+                    '康': 'kāng',
+                    '小': 'xiǎo',
+                    '卫': 'wèi',
+                    '士': 'shì',
+                    '美': 'měi',
+                    '丽': 'lì',
+                    '公': 'gōng',
+                    '园': 'yuán',
+                    '校': 'xiào',
+                    '动': 'dòng',
+                    '朋': 'péng',
+                    '友': 'yǒu',
+                    '温': 'wēn',
+                    '馨': 'xīn',
+                    '家': 'jiā',
+                    '庭': 'tíng',
+                    '食': 'shí',
+                    '天': 'tiān',
+                    '地': 'dì',
+                    '交': 'jiāo',
+                    '通': 'tōng',
+                    '安': 'ān',
+                    '全': 'quán',
+                    '新': 'xīn',
+                    '鲜': 'xiān',
+                    '场': 'chǎng',
+                    '节': 'jié',
+                    '日': 'rì',
+                    '超': 'chāo',
+                    '市': 'shì',
+                    '医': 'yī',
+                    '院': 'yuàn',
+                    '餐': 'cān',
+                    '厅': 'tīng',
+                    '中': 'zhōng',
+                    '心': 'xīn',
+                    '国': 'guó',
+                    '学': 'xué',
+                    '生': 'shēng',
+                    '活': 'huó'
+                };
+
+                // 转换为拼音
+                let pinyin = '';
+                for (const char of cleanTitle) {
+                    pinyin += pinyinMap[char] || char;
+                    pinyin += ' ';
+                }
+
+                return pinyin.trim();
+            }
+
+            // 生成标题的英文翻译
+            generateTitleEnglish(title) {
+                // 去掉《》符号
+                const cleanTitle = title.replace(/[《》]/g, '');
+
+                // 常见标题的英文翻译映射
+                const titleTranslations = {
+                    '快乐购物': 'Happy Shopping',
+                    '健康小卫士': 'Health Guardian',
+                    '美丽公园': 'Beautiful Park',
+                    '快乐校园': 'Happy School',
+                    '动物朋友': 'Animal Friends',
+                    '温馨家庭': 'Warm Family',
+                    '美食天地': 'Food Paradise',
+                    '交通安全': 'Traffic Safety',
+                    '新鲜市场': 'Fresh Market',
+                    '快乐节日': 'Happy Festival',
+                    '超市': 'Supermarket',
+                    '医院': 'Hospital',
+                    '公园': 'Park',
+                    '学校': 'School',
+                    '动物园': 'Zoo',
+                    '家庭': 'Family',
+                    '餐厅': 'Restaurant',
+                    '交通': 'Traffic',
+                    '市场': 'Market',
+                    '节日': 'Festival'
+                };
+
+                // 如果有直接映射，使用它
+                if (titleTranslations[cleanTitle]) {
+                    return titleTranslations[cleanTitle];
+                }
+
+                // 尝试组合翻译
+                let englishTitle = cleanTitle;
+                for (const [chinese, english] of Object.entries(titleTranslations)) {
+                    if (cleanTitle.includes(chinese)) {
+                        englishTitle = englishTitle.replace(chinese, english);
+                    }
+                }
+
+                return englishTitle;
+            }
+
+            // 自动生成标题
+            autoGenerateTitle(theme) {
+                const titleInput = document.getElementById('title');
+                const titleHint = document.getElementById('titleHint');
+
+                if (!titleInput) return;
+
+                // 如果主题为空，不生成标题
+                if (!theme || !theme.trim()) {
+                    return;
+                }
+
+                const titleSuggestions = {
+                    '超市': '快乐购物',
+                    '医院': '健康小卫士',
+                    '公园': '美丽公园',
+                    '学校': '快乐校园',
+                    '动物园': '动物朋友',
+                    '家庭': '温馨家庭',
+                    '餐厅': '美食天地',
+                    '交通': '交通安全',
+                    '市场': '新鲜市场',
+                    '节日': '快乐节日'
+                };
+
+                // 如果有匹配的预设标题，使用它
+                let suggestedTitle = titleSuggestions[theme];
+
+                // 如果没有预设标题，根据主题生成
+                if (!suggestedTitle) {
+                    suggestedTitle = theme.length > 6 ? theme.substring(0, 6) : theme;
+                }
+
+                // 总是更新标题，除非用户正在编辑
+                if (!titleInput.value || !this.userEditedTitle) {
+                    titleInput.value = suggestedTitle;
+                    this.currentTitle = suggestedTitle;
+
+                    // 更新提示文字
+                    if (titleHint) {
+                        titleHint.textContent = `已自动生成标题："${suggestedTitle}"，您可以修改`;
+                    }
+                }
+
+                // 重置用户编辑标记
+                this.userEditedTitle = false;
+            }
+
+            // 处理保存API Key
+            handleSaveApiKey() {
+                const input = document.getElementById('apiKeyInput');
+                if (!input) return;
+
+                const apiKey = input.value.trim();
+
+                if (!apiKey) {
+                    alert('请输入API Key');
+                    return;
+                }
+
+                // 检查apiManager是否存在
+                if (typeof window.apiManager === 'undefined') {
+                    alert('系统错误：apiManager未加载');
+                    return;
+                }
+
+                // 验证API Key格式
+                const validation = window.apiManager.validateApiKey(apiKey);
+                if (!validation.isValid) {
+                    alert(validation.message);
+                    return;
+                }
+
+                // 保存API Key
+                window.apiManager.setApiKey(apiKey);
+
+                // 更新UI
+                this.showApiKeySet();
+
+                // 清空输入框
+                input.value = '';
+                input.type = 'password';
+                document.getElementById('toggleApiKey').textContent = '👁️';
+            }
+
+            // 处理更换API Key
+            handleChangeApiKey() {
+                this.showApiKeyInput();
+            }
+
+            // 切换API Key可见性
+            toggleApiKeyVisibility() {
+                const input = document.getElementById('apiKeyInput');
+                const toggleBtn = document.getElementById('toggleApiKey');
+
+                if (!input || !toggleBtn) return;
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    toggleBtn.textContent = '🙈';
+                } else {
+                    input.type = 'password';
+                    toggleBtn.textContent = '👁️';
+                }
+            }
+
+            // 处理生成
+            async handleGenerate() {
+                // 如果已经有生成的值，直接使用当前值进行重新生成
+                if (this.currentTheme && this.currentTitle) {
+                    await this.generate(this.currentTheme, this.currentTitle, this.currentLanguage);
+                    return;
+                }
+
+                // 获取输入
+                const themeInput = document.getElementById('theme');
+                const titleInput = document.getElementById('title');
+
+                if (!themeInput || !titleInput) return;
+
+                const theme = themeInput.value.trim();
+                const title = titleInput.value.trim();
+
+                if (!theme || !title) {
+                    alert('请输入主题和标题');
+                    return;
+                }
+
+                // 保存当前输入
+                this.currentTheme = theme;
+                this.currentTitle = title;
+
+                // 开始生成
+                await this.generate(theme, title, this.currentLanguage);
+            }
+
+            // 处理场景建议点击
+            handleSuggestionClick(e) {
+                e.preventDefault();
+                const btn = e.currentTarget;
+                const theme = btn.dataset.theme;
+                const title = btn.dataset.title;
+
+                const themeInput = document.getElementById('theme');
+                const titleInput = document.getElementById('title');
+
+                if (!themeInput || !titleInput) return;
+
+                // 检查主题是否发生变化
+                const oldTheme = this.currentTheme;
+                const themeChanged = oldTheme && oldTheme !== theme;
+
+                // 填充主题
+                themeInput.value = theme;
+                this.currentTheme = theme;
+
+                // 填充标题
+                titleInput.value = title;
+                this.currentTitle = title;
+                this.userEditedTitle = false;
+
+                // 如果主题发生变化且已有生成结果，重置按钮
+                if (themeChanged && this.hasGenerated) {
+                    this.hasGenerated = false;
+                    this.updateGenerateButton(false, false);
+                }
+
+                // 更新提示
+                const titleHint = document.getElementById('titleHint');
+                if (titleHint) {
+                    titleHint.textContent = `已自动生成标题："${title}"，您可以修改`;
+                }
+
+                // 触发input事件以保存到localStorage
+                themeInput.dispatchEvent(new Event('input'));
+                titleInput.dispatchEvent(new Event('input'));
+
+                // 聚焦到标题输入框
+                titleInput.focus();
+            }
+
+            // 生成识字小报
+            async generate(theme, title, language = 'pinyin') {
+                if (this.isGenerating) return;
+
+                this.isGenerating = true;
+                this.updateGenerateButton(true);
+
+                try {
+                    // 1. 隐藏初始状态，显示进度
+                    document.getElementById('initialState').classList.add('hidden');
+                    document.getElementById('progressSection').classList.remove('hidden');
+                    document.getElementById('resultContent').classList.add('hidden');
+
+                    this.updateProgress('准备中...', 0);
+
+                    // 2. 生成提示词
+                    this.updateProgress('生成提示词...', 20);
+
+                    // 根据语言设置生成提示词
+                    const languageText = language === 'english' ?
+                        '* 格式：三行制（第一行英文单词，第二行国际音标IPA，第三行简体汉字）' :
+                        '* 格式：两行制（第一行拼音带声调，第二行简体汉字）';
+
+                    // 生成标题的英文翻译或拼音
+                    const titleTranslation = language === 'english' ?
+                        { type: 'english', text: this.generateTitleEnglish(title) } :
+                        { type: 'pinyin', text: this.generateTitlePinyin(title) };
+
+                    // 获取角色描述
+                    const characterDesc = this.getCharacterDescription(this.currentCharacter);
+
+                    // 获取主题词汇并添加到提示词中
+                    const themeWords = window.getThemeWords(theme);
+
+                    // 构建词汇列表部分
+                    let vocabularySection = `
+
+**核心人物与设施（5个）：**`;
+                    themeWords.core.slice(0, 5).forEach((word, index) => {
+                        if (language === 'english') {
+                            vocabularySection += `
+${index + 1}. ${word.english} ${word.ipa} ${word.chinese}`;
+                        } else {
+                            vocabularySection += `
+${index + 1}. ${word.chinese} ${word.pinyin}`;
+                        }
+                    });
+
+                    vocabularySection += `
+
+**常见物品（5个）：**`;
+                    themeWords.items.slice(0, 5).forEach((word, index) => {
+                        if (language === 'english') {
+                            vocabularySection += `
+${index + 1}. ${word.english} ${word.ipa} ${word.chinese}`;
+                        } else {
+                            vocabularySection += `
+${index + 1}. ${word.chinese} ${word.pinyin}`;
+                        }
+                    });
+
+                    vocabularySection += `
+
+**环境元素（3个）：**`;
+                    themeWords.environment.slice(0, 3).forEach((word, index) => {
+                        if (language === 'english') {
+                            vocabularySection += `
+${index + 1}. ${word.english} ${word.ipa} ${word.chinese}`;
+                        } else {
+                            vocabularySection += `
+${index + 1}. ${word.chinese} ${word.pinyin}`;
+                        }
+                    });
+
+                    vocabularySection += `
+
+特别强调：如果选择了奇妙萌可角色，画面中必须清晰地展现：
+- 乐美公主（粉色公主裙，金色长发）
+- 至少3-5个不同的萌可角色（小精灵般的可爱生物）
+- 萌可们应该在与主题场景互动，展现活力
+
+识字标注要求：
+${languageText}
+* 样式：彩色小贴纸风格，白底黑字，清晰可读
+* 排版：标签靠近对应的物体，不遮挡主体
+* 注意：每个词汇标签必须严格遵循上述格式要求！
+
+画风参数：
+* 风格：儿童绘本风 + 识字小报风${characterDesc ? ` + ${characterDesc.split('风格')[0]}` : ''}
+* 色彩：高饱和、明快、温暖
+* 质量：8k resolution, high detail, vector illustration style, clean lines`;
+
+                    // 构建完整的提示词
+                    const customPrompt = `请生成一张儿童识字小报，主题是${theme}，竖版 A4，学习小报版式。
+
+# 一、小报标题区（顶部）
+**顶部居中大标题**：《${title}》${titleTranslation.text ? `\n* ${language === 'english' ? '副标题' : '拼音'}：${titleTranslation.text}` : ''}
+* **风格**：十字小报 / 儿童学习报感
+* **文本要求**：大字、醒目、卡通手写体、彩色描边
+* **装饰**：周围添加与 ${theme} 相关的贴纸风装饰，颜色鲜艳
+
+# 二、角色设定
+${characterDesc ? `* 采用${characterDesc}` : '* 采用通用的儿童友好卡通角色'}
+
+画面中心是一幅卡通插画风的"${theme}"场景：
+* 整体气氛：明亮、温暖、积极
+* 构图：物体边界清晰，方便对应文字，不要过于拥挤
+
+必画内容：
+1. 与${theme}相关的核心人物和设施${characterDesc ? '（使用选定的角色风格）' : ''}
+2. 常见的物品和工具
+3. 环境装饰元素
+
+**必须包含以下词汇的物体：**${vocabularySection}`;
+
+                    const prompt = customPrompt;
+
+                    // 3. 检查是否有API Key
+                    if (typeof window.apiManager === 'undefined' || !window.apiManager.hasApiKey()) {
+                        throw new Error('请先设置有效的API Key');
+                    }
+
+                    // 4. 调用API生成图片
+                    this.updateProgress('调用AI生成...', 40);
+
+                    let imageUrl = null;
+                    const startTime = Date.now();
+
+                    try {
+                        const result = await window.apiManager.generateImage(prompt, {
+                            onProgress: (state, data) => {
+                                let progress = 40;
+                                let message = data.message || '生成中...';
+
+                                switch (state) {
+                                    case 'waiting':
+                                        progress = 50;
+                                        break;
+                                    case 'running':
+                                        progress = 70;
+                                        break;
+                                    case 'success':
+                                        progress = 90;
+                                        break;
+                                }
+
+                                this.updateProgress(message, progress);
+                            }
+                        });
+
+                        imageUrl = result.imageUrl;
+
+                        // 5. 显示结果
+                        this.updateProgress('完成！', 100);
+                        setTimeout(() => {
+                            this.showResult(imageUrl, title);
+                            // 保存到历史记录
+                            this.saveToHistory(theme, title, imageUrl);
+                        }, 500);
+
+                    } catch (apiError) {
+                        // 如果API调用失败，显示测试图片
+                        console.error('API调用失败:', apiError);
+                        this.updateProgress('演示模式：显示示例图片', 100);
+                        setTimeout(() => {
+                            // 创建一个简单的canvas作为示例图片
+                            const canvas = document.createElement('canvas');
+                            canvas.width = 600;
+                            canvas.height = 800;
+                            const ctx = canvas.getContext('2d');
+
+                            // 绘制背景
+                            ctx.fillStyle = '#f0f8ff';
+                            ctx.fillRect(0, 0, 600, 800);
+
+                            // 绘制标题
+                            ctx.fillStyle = '#FF6B6B';
+                            ctx.font = 'bold 40px Noto Sans SC';
+                            ctx.textAlign = 'center';
+                            ctx.fillText(title, 300, 100);
+
+                            // 绘制主题
+                            ctx.font = '28px Noto Sans SC';
+                            ctx.fillStyle = '#333';
+                            ctx.fillText(`主题：${theme}`, 300, 150);
+
+                            // 绘制一些示例文字
+                            ctx.font = '24px Noto Sans SC';
+                            ctx.textAlign = 'left';
+                            ctx.fillText('识字卡片：', 50, 220);
+
+                            // 根据主题绘制不同内容
+                            const themeWords = {
+                                '超市': ['苹果', '牛奶', '面包'],
+                                '医院': ['医生', '护士', '药'],
+                                '公园': ['花朵', '树木', '小鸟'],
+                                '学校': ['老师', '学生', '书本'],
+                                '动物园': ['熊猫', '老虎', '猴子']
+                            };
+
+                            const words = themeWords[theme] || ['汉字', '拼音', '学习'];
+                            words.forEach((word, index) => {
+                                ctx.fillText(`${index + 1}. ${word}`, 70, 270 + index * 50);
+                            });
+
+                            // 生成图片URL
+                            imageUrl = canvas.toDataURL();
+
+                            // 显示结果
+                            this.showResult(imageUrl, title);
+
+                            // 保存到历史记录（标记为演示模式）
+                            this.saveToHistory(theme, title, imageUrl, true);
+                        }, 500);
+                    }
+
+                } catch (error) {
+                    console.error('生成失败:', error);
+                    alert(`生成失败: ${error.message}`);
+                    this.hideProgress();
+                } finally {
+                    this.isGenerating = false;
+                    this.updateGenerateButton(false, false);
+                }
+            }
+
+      
+            // 更新生成按钮状态
+            updateGenerateButton(isGenerating, hasGenerated = false) {
+                const btn = document.getElementById('generateBtn');
+                const downloadBtn = document.getElementById('downloadBtn');
+                if (!btn) return;
+
+                const btnText = btn.querySelector('.btn-text');
+                const spinner = btn.querySelector('.loading-spinner');
+
+                if (isGenerating) {
+                    btn.disabled = true;
+                    if (btnText) btnText.textContent = '生成中...';
+                    if (spinner) spinner.classList.remove('hidden');
+                } else {
+                    btn.disabled = false;
+                    if (hasGenerated) {
+                        if (btnText) btnText.textContent = '🔄 重新生成';
+                        // 显示下载按钮
+                        if (downloadBtn) downloadBtn.classList.remove('hidden');
+                    } else {
+                        if (btnText) btnText.textContent = '🚀 生成识字小报';
+                        // 隐藏下载按钮
+                        if (downloadBtn) downloadBtn.classList.add('hidden');
+                    }
+                    if (spinner) spinner.classList.add('hidden');
+                }
+            }
+
+            // 更新进度
+            updateProgress(text, percentage) {
+                const progressText = document.getElementById('progressText');
+                if (progressText) progressText.textContent = text;
+
+                const progressFill = document.getElementById('progressFill');
+                if (progressFill) progressFill.style.width = `${percentage}%`;
+            }
+
+            // 隐藏进度
+            hideProgress() {
+                document.getElementById('progressSection').classList.add('hidden');
+                document.getElementById('initialState').classList.remove('hidden');
+                // 隐藏下载按钮
+                const downloadBtn = document.getElementById('downloadBtn');
+                if (downloadBtn) downloadBtn.classList.add('hidden');
+            }
+
+            // 显示结果
+            showResult(imageUrl, title) {
+                // 隐藏进度和初始状态
+                document.getElementById('progressSection').classList.add('hidden');
+                document.getElementById('initialState').classList.add('hidden');
+
+                // 显示结果区域
+                document.getElementById('resultContent').classList.remove('hidden');
+
+                // 标记已生成
+                this.hasGenerated = true;
+
+                // 更新按钮状态（显示重新生成和下载按钮）
+                this.updateGenerateButton(false, true);
+
+                // 设置图片
+                const resultImage = document.getElementById('resultImage');
+                if (resultImage) {
+                    resultImage.src = imageUrl;
+                    resultImage.alt = title || '生成的识字小报';
+                }
+
+                // 滚动到结果区域
+                document.querySelector('.result-section').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // 处理下载
+            handleDownload() {
+                const resultImage = document.getElementById('resultImage');
+
+                if (!resultImage || !resultImage.src) {
+                    alert('没有可下载的图片');
+                    return;
+                }
+
+                const imageUrl = resultImage.src;
+                const title = this.currentTitle || '识字小报';
+
+                // 生成文件名
+                const filename = `${title}_${new Date().toISOString().slice(0, 10)}.png`;
+
+                // 下载图片
+                const link = document.createElement('a');
+                link.href = imageUrl;
+                link.download = filename;
+                link.target = '_blank';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            // 保存到历史记录
+            saveToHistory(theme, title, imageUrl, isDemo = false) {
+                const history = this.getHistory();
+
+                const record = {
+                    id: Date.now(),
+                    theme: theme,
+                    title: title,
+                    imageUrl: imageUrl,
+                    timestamp: new Date().toISOString(),
+                    isDemo: isDemo
+                };
+
+                // 添加到历史记录开头
+                history.unshift(record);
+
+                // 限制历史记录数量（最多保存50条）
+                if (history.length > 50) {
+                    history.splice(50);
+                }
+
+                // 保存到localStorage
+                localStorage.setItem('nanobanan_history', JSON.stringify(history));
+
+                // 更新历史按钮
+                this.updateHistoryButton();
+            }
+
+            // 获取历史记录
+            getHistory() {
+                const historyStr = localStorage.getItem('nanobanan_history');
+                return historyStr ? JSON.parse(historyStr) : [];
+            }
+
+            // 更新历史按钮
+            updateHistoryButton() {
+                const historyBtn = document.getElementById('historyBtn');
+                const history = this.getHistory();
+                const count = history.length;
+
+                if (count > 0) {
+                    historyBtn.innerHTML = `<span class="btn-icon">📋</span>生成记录 (${count})`;
+                } else {
+                    historyBtn.innerHTML = `<span class="btn-icon">📋</span>生成记录`;
+                }
+            }
+
+            // 显示历史记录
+            showHistory() {
+                const modal = document.getElementById('historyModal');
+                const historyList = document.getElementById('historyList');
+                const emptyHistory = document.getElementById('emptyHistory');
+                const pagination = document.getElementById('historyPagination');
+                const history = this.getHistory();
+
+                // 重置到第一页
+                this.currentPage = 1;
+
+                // 清空现有内容
+                historyList.innerHTML = '';
+
+                if (history.length === 0) {
+                    emptyHistory.style.display = 'block';
+                    document.getElementById('historyContainer').style.display = 'none';
+                } else {
+                    emptyHistory.style.display = 'none';
+                    document.getElementById('historyContainer').style.display = 'block';
+
+                    // 显示分页的记录
+                    this.displayHistoryPage(history);
+
+                    // 如果记录超过10条，显示分页控件
+                    if (history.length > this.itemsPerPage) {
+                        pagination.classList.remove('hidden');
+                        this.updatePagination(history.length);
+                        // 绑定分页事件
+                        document.getElementById('prevPage').onclick = () => this.changeHistoryPage(-1, history);
+                        document.getElementById('nextPage').onclick = () => this.changeHistoryPage(1, history);
+                    } else {
+                        pagination.classList.add('hidden');
+                    }
+                }
+
+                // 显示模态框
+                modal.classList.remove('hidden');
+            }
+
+            // 显示历史记录的某一页
+            displayHistoryPage(history) {
+                const historyList = document.getElementById('historyList');
+                historyList.innerHTML = '';
+
+                // 计算分页
+                const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+                const endIndex = startIndex + this.itemsPerPage;
+                const pageRecords = history.slice(startIndex, endIndex);
+
+                // 创建历史记录行
+                pageRecords.forEach(record => {
+                    const row = document.createElement('tr');
+
+                    const date = new Date(record.timestamp);
+                    const timeStr = `${date.getFullYear()}/${(date.getMonth() + 1).toString().padStart(2, '0')}/${date.getDate().toString().padStart(2, '0')} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
+
+                    row.innerHTML = `
+                        <td class="history-time">${timeStr}</td>
+                        <td class="history-theme">${record.theme}</td>
+                        <td class="history-title">${record.title}</td>
+                        <td>
+                            <div class="history-thumbnail-wrapper">
+                                <img src="${record.imageUrl}" alt="${record.title}" class="history-thumbnail" onclick="app.viewHistoryImage('${record.imageUrl}')">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="history-actions">
+                                <button class="btn btn-primary btn-download" onclick="app.downloadHistoryItem('${record.imageUrl}', '${record.title}')">
+                                    ⬇️ 下载
+                                </button>
+                            </div>
+                        </td>
+                    `;
+
+                    historyList.appendChild(row);
+                });
+            }
+
+            // 更新分页信息
+            updatePagination(totalItems) {
+                const totalPages = Math.ceil(totalItems / this.itemsPerPage);
+                const pageInfo = document.getElementById('pageInfo');
+                const prevBtn = document.getElementById('prevPage');
+                const nextBtn = document.getElementById('nextPage');
+
+                pageInfo.textContent = `${this.currentPage} / ${totalPages}`;
+
+                prevBtn.disabled = this.currentPage === 1;
+                nextBtn.disabled = this.currentPage === totalPages;
+
+                if (prevBtn.disabled) {
+                    prevBtn.classList.add('disabled');
+                } else {
+                    prevBtn.classList.remove('disabled');
+                }
+
+                if (nextBtn.disabled) {
+                    nextBtn.classList.add('disabled');
+                } else {
+                    nextBtn.classList.remove('disabled');
+                }
+            }
+
+            // 切换历史记录页
+            changeHistoryPage(direction, history) {
+                const totalPages = Math.ceil(history.length / this.itemsPerPage);
+                const newPage = this.currentPage + direction;
+
+                if (newPage >= 1 && newPage <= totalPages) {
+                    this.currentPage = newPage;
+                    this.displayHistoryPage(history);
+                    this.updatePagination(history.length);
+                }
+            }
+
+      
+            // 隐藏历史记录
+            hideHistory() {
+                const modal = document.getElementById('historyModal');
+                modal.classList.add('hidden');
+            }
+
+            // 下载历史记录项
+            downloadHistoryItem(imageUrl, title) {
+                const filename = `${title}_${new Date().toISOString().slice(0, 10)}.png`;
+                const link = document.createElement('a');
+                link.href = imageUrl;
+                link.download = filename;
+                link.target = '_blank';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // 不关闭模态框，让用户可以继续下载其他项
+            }
+
+            // 查看历史图片
+            viewHistoryImage(imageUrl) {
+                // 创建图片预览模态框
+                const modal = document.createElement('div');
+                modal.className = 'modal image-preview-modal';
+                modal.innerHTML = `
+                    <div class="modal-content">
+                        <button class="btn-close">✕</button>
+                        <img src="${imageUrl}" alt="预览图片" style="max-width: 100%; max-height: 80vh;">
+                    </div>
+                `;
+
+                // 添加关闭事件
+                modal.querySelector('.btn-close').onclick = () => {
+                    document.body.removeChild(modal);
+                };
+                modal.onclick = (e) => {
+                    if (e.target === modal) {
+                        document.body.removeChild(modal);
+                    }
+                };
+
+                // 添加到页面
+                document.body.appendChild(modal);
+            }
+
+          
+            // 恢复上次的输入
+            restoreLastInput() {
+                const lastTheme = localStorage.getItem('nanobanan_last_theme');
+                const lastTitle = localStorage.getItem('nanobanan_last_title');
+
+                const themeInput = document.getElementById('theme');
+                const titleInput = document.getElementById('title');
+                const titleHint = document.getElementById('titleHint');
+
+                if (lastTheme && themeInput) {
+                    themeInput.value = lastTheme;
+                    this.currentTheme = lastTheme;
+                    // 恢复时也自动生成标题
+                    this.autoGenerateTitle(lastTheme);
+                    titleHint.style.display = 'block';
+                } else {
+                    // 没有历史主题时隐藏提示语
+                    titleHint.style.display = 'none';
+                }
+
+                if (lastTitle && titleInput) {
+                    titleInput.value = lastTitle;
+                    this.currentTitle = lastTitle;
+                    // 如果恢复的标题与自动生成的不同，说明是用户手动修改的
+                    this.userEditedTitle = true;
+                }
+            }
+        }
+
+        // 页面加载完成后初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('页面加载完成');
+
+            // 确保所有必要的模块都已加载
+            setTimeout(() => {
+                console.log('初始化应用...');
+                console.log('检查模块:', {
+                    apiManager: typeof window.apiManager,
+                    getThemeWords: typeof window.getThemeWords,
+                    API_CONFIG: typeof window.API_CONFIG
+                });
+
+                try {
+                    window.app = new App();
+                    console.log('应用初始化成功');
+                } catch (error) {
+                    console.error('应用初始化失败:', error);
+                    alert('应用初始化失败: ' + error.message);
+                }
+            }, 500); // 增加延迟时间
+        });
+    </script>
+</body>
+</html>
